@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  password  String
+  rol       String   @default("usuario")
+  creadoEn  DateTime @default(now())
+
+  proyectos    Proyecto[]
+  tareasAsignadas Tarea[]
+  comentarios  Comentario[]
+}
+
+model Proyecto {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  creador     Usuario  @relation(fields: [creadorId], references: [id])
+  creadorId   Int
+  creadoEn    DateTime @default(now())
+
+  tareas Tarea[]
+}
+
+model Tarea {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String?
+  estado      String   @default("pendiente")
+  prioridad   String   @default("media")
+  fechaLimite DateTime?
+  proyecto    Proyecto @relation(fields: [proyectoId], references: [id])
+  proyectoId  Int
+  asignadoA   Usuario? @relation(fields: [asignadoId], references: [id])
+  asignadoId  Int?
+  creadoEn    DateTime @default(now())
+
+  comentarios Comentario[]
+}
+
+model Comentario {
+  id       Int      @id @default(autoincrement())
+  texto    String
+  autor    Usuario  @relation(fields: [autorId], references: [id])
+  autorId  Int
+  tarea    Tarea    @relation(fields: [tareaId], references: [id])
+  tareaId  Int
+  creadoEn DateTime @default(now())
+}

@@ -1,0 +1,50 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Sin configuracion",
+      "program": "${file}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Notas - Agregar",
+      "program": "${workspaceFolder}/modulo2/ejercicio2.js",
+      "args": ["agregar", "Mi primera nota"]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Notas - Listar",
+      "program": "${workspaceFolder}/modulo2/ejercicio2.js",
+      "args": ["listar"]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Notas - Eliminar",
+      "program": "${workspaceFolder}/modulo2/ejercicio2.js",
+      "args": ["eliminar", "0"]
+    },
+
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Contactos - Agregar",
+      "program": "${workspaceFolder}/modulo2/ejercicio3.js",
+      "args": ["agregar", "Ana", "612345678", "ana@mail.com"]
+    },
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach Nodemon",
+      "port": 9229,
+      "restart": true
+    }
+  ]
+}
